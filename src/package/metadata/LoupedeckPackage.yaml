@@ -1,0 +1,30 @@
+type: plugin4
+name: ClaudeTermDeck
+displayName: GhostRex Plugin
+description: |
+  Shows every Rex tab and terminal Claude Code session on your keypad, colored by what it needs from
+  you (red permission, purple your turn, orange working). Open one to dictate, press Enter/Esc and the
+  arrows, open /model and change effort; plus keys for a new Rex tab, window or session. Session state
+  comes from hooks in ~/.claude/termdeck.
+pluginFileName: ClaudeTermDeckPlugin.dll
+version: 1.0
+author: gondul
+copyright: Copyright © 2026 gondul. All rights reserved.
+pluginFolderMac: bin
+# Keys draw their own name into their artwork; metadata/DefaultIconTemplate.ict gives the whole key to
+# the image and hides the host's text item, so the name is not written a second time. These colours must
+# match the .ict (the .ict wins): black behind keys; 0x01000000 (alpha 1, so it counts as a valid colour but
+# is invisible) for the folder marker the device draws
+# across the top of folder keys, so it does not cut the glow; black for the hidden text. Applied on service restart.
+backgroundColor: 4278190080
+foregroundColor: 16777216
+textColor: 4278190080
+
+supportedDevices:
+    - MxCreativeKeypad
+    - LoupedeckCtFamily
+pluginCapabilities:
+    - HasNoApplication
+minimumLoupedeckVersion: 6.4
+license: MIT
+licenseUrl: https://opensource.org/licenses/MIT
