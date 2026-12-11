@@ -3,5 +3,5 @@
     <File Path=".vscode/launch.json" />
     <File Path=".vscode/tasks.json" />
   </Folder>
-  <Project Path="src/ClaudeTermDeckPlugin.csproj" />
+  <Project Path="src/GhostRexPlugin.csproj" />
 </Solution>

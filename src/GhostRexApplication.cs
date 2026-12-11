@@ -1,12 +1,12 @@
-namespace Loupedeck.ClaudeTermDeckPlugin
+namespace Loupedeck.GhostRexPlugin
 {
     using System;
 
     // This class can be used to connect the Loupedeck plugin to an application.
 
-    public class ClaudeTermDeckApplication : ClientApplication
+    public class GhostRexApplication : ClientApplication
     {
-        public ClaudeTermDeckApplication()
+        public GhostRexApplication()
         {
         }
 

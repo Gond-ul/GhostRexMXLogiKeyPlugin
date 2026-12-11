@@ -4,7 +4,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>disable</Nullable>
-    <RootNamespace>Loupedeck.ClaudeTermDeckPlugin</RootNamespace>
+    <RootNamespace>Loupedeck.GhostRexPlugin</RootNamespace>
 
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
@@ -19,7 +19,13 @@
     <BaseOutputPath>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\bin\'))</BaseOutputPath>
     <OutputPath>$(BaseOutputPath)$(Configuration)\bin\</OutputPath>
 
-    <PluginShortName>ClaudeTermDeck</PluginShortName>
+    <PluginShortName>GhostRex</PluginShortName>
+  </PropertyGroup>
+
+  <!-- Marketplace builds: no debug symbols, and no build-machine paths compiled into the plugin. -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <DebugType>none</DebugType>
+    <PathMap>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))=/GhostRex</PathMap>
   </PropertyGroup>
 
   <ItemGroup>

@@ -18,21 +18,21 @@
     {
       "label": "Package Plugin",
       "type": "shell",
-      "command": "logiplugintool pack ./bin/Release ./ClaudeTermDeck.lplug4",
+      "command": "logiplugintool pack ./bin/Release ./GhostRex.lplug4",
       "group": "none",
       "problemMatcher": []
     },
     {
       "label": "Install Plugin",
       "type": "shell",
-      "command": "logiplugintool install ./ClaudeTermDeck.lplug4",
+      "command": "logiplugintool install ./GhostRex.lplug4",
       "group": "none",
       "problemMatcher": []
     },
     {
       "label": "Uninstall Plugin",
       "type": "shell",
-      "command": "logiplugintool uninstall ClaudeTermDeck",
+      "command": "logiplugintool uninstall GhostRex",
       "group": "none",
       "problemMatcher": []
     }

@@ -1,4 +1,4 @@
-namespace Loupedeck.ClaudeTermDeckPlugin
+namespace Loupedeck.GhostRexPlugin
 {
     using System;
     using System.Collections.Concurrent;
@@ -60,19 +60,7 @@ namespace Loupedeck.ClaudeTermDeckPlugin
             }
         }
 
-        private void RepaintTile()
-        {
-            this.Plugin?.OnActionImageChanged(this.Name, null, true);
-            try
-            {
-                // Folder keys may also be addressed as the generic folder action + folder name.
-                this.Plugin?.OnActionImageChanged("#DynamicFolder", this.Name, false);
-            }
-            catch (Exception ex)
-            {
-                PluginLog.Verbose(ex, "alternate repaint");
-            }
-        }
+        private void RepaintTile() => this.Plugin?.OnActionImageChanged(this.Name, null, true);
 
         public override Boolean Activate()
         {
@@ -349,57 +337,57 @@ namespace Loupedeck.ClaudeTermDeckPlugin
         }
     }
 
-    public sealed class ClaudeSession1Folder : SessionSlotFolder { protected override Int32 Slot => 0; }
+    public sealed class RexTab1Folder : SessionSlotFolder { protected override Int32 Slot => 0; }
 
-    public sealed class ClaudeSession2Folder : SessionSlotFolder { protected override Int32 Slot => 1; }
+    public sealed class RexTab2Folder : SessionSlotFolder { protected override Int32 Slot => 1; }
 
-    public sealed class ClaudeSession3Folder : SessionSlotFolder { protected override Int32 Slot => 2; }
+    public sealed class RexTab3Folder : SessionSlotFolder { protected override Int32 Slot => 2; }
 
-    public sealed class ClaudeSession4Folder : SessionSlotFolder { protected override Int32 Slot => 3; }
+    public sealed class RexTab4Folder : SessionSlotFolder { protected override Int32 Slot => 3; }
 
-    public sealed class ClaudeSession5Folder : SessionSlotFolder { protected override Int32 Slot => 4; }
+    public sealed class RexTab5Folder : SessionSlotFolder { protected override Int32 Slot => 4; }
 
-    public sealed class ClaudeSession6Folder : SessionSlotFolder { protected override Int32 Slot => 5; }
+    public sealed class RexTab6Folder : SessionSlotFolder { protected override Int32 Slot => 5; }
 
-    public sealed class ClaudeSession7Folder : SessionSlotFolder { protected override Int32 Slot => 6; }
+    public sealed class RexTab7Folder : SessionSlotFolder { protected override Int32 Slot => 6; }
 
-    public sealed class ClaudeSession8Folder : SessionSlotFolder { protected override Int32 Slot => 7; }
+    public sealed class RexTab8Folder : SessionSlotFolder { protected override Int32 Slot => 7; }
 
-    public sealed class ClaudeSession9Folder : SessionSlotFolder { protected override Int32 Slot => 8; }
+    public sealed class RexTab9Folder : SessionSlotFolder { protected override Int32 Slot => 8; }
 
-    public sealed class ClaudeSession10Folder : SessionSlotFolder { protected override Int32 Slot => 9; }
+    public sealed class RexTab10Folder : SessionSlotFolder { protected override Int32 Slot => 9; }
 
-    public sealed class ClaudeSession11Folder : SessionSlotFolder { protected override Int32 Slot => 10; }
+    public sealed class RexTab11Folder : SessionSlotFolder { protected override Int32 Slot => 10; }
 
-    public sealed class ClaudeSession12Folder : SessionSlotFolder { protected override Int32 Slot => 11; }
+    public sealed class RexTab12Folder : SessionSlotFolder { protected override Int32 Slot => 11; }
 
-    public sealed class ClaudeSession13Folder : SessionSlotFolder { protected override Int32 Slot => 12; }
+    public sealed class RexTab13Folder : SessionSlotFolder { protected override Int32 Slot => 12; }
 
-    public sealed class ClaudeSession14Folder : SessionSlotFolder { protected override Int32 Slot => 13; }
+    public sealed class RexTab14Folder : SessionSlotFolder { protected override Int32 Slot => 13; }
 
-    public sealed class ClaudeSession15Folder : SessionSlotFolder { protected override Int32 Slot => 14; }
+    public sealed class RexTab15Folder : SessionSlotFolder { protected override Int32 Slot => 14; }
 
-    public sealed class ClaudeSession16Folder : SessionSlotFolder { protected override Int32 Slot => 15; }
+    public sealed class RexTab16Folder : SessionSlotFolder { protected override Int32 Slot => 15; }
 
-    public sealed class ClaudeSession17Folder : SessionSlotFolder { protected override Int32 Slot => 16; }
+    public sealed class RexTab17Folder : SessionSlotFolder { protected override Int32 Slot => 16; }
 
-    public sealed class ClaudeSession18Folder : SessionSlotFolder { protected override Int32 Slot => 17; }
+    public sealed class RexTab18Folder : SessionSlotFolder { protected override Int32 Slot => 17; }
 
-    public sealed class ClaudeSession19Folder : SessionSlotFolder { protected override Int32 Slot => 18; }
+    public sealed class RexTab19Folder : SessionSlotFolder { protected override Int32 Slot => 18; }
 
-    public sealed class ClaudeSession20Folder : SessionSlotFolder { protected override Int32 Slot => 19; }
+    public sealed class RexTab20Folder : SessionSlotFolder { protected override Int32 Slot => 19; }
 
-    public sealed class ClaudeSession21Folder : SessionSlotFolder { protected override Int32 Slot => 20; }
+    public sealed class RexTab21Folder : SessionSlotFolder { protected override Int32 Slot => 20; }
 
-    public sealed class ClaudeSession22Folder : SessionSlotFolder { protected override Int32 Slot => 21; }
+    public sealed class RexTab22Folder : SessionSlotFolder { protected override Int32 Slot => 21; }
 
-    public sealed class ClaudeSession23Folder : SessionSlotFolder { protected override Int32 Slot => 22; }
+    public sealed class RexTab23Folder : SessionSlotFolder { protected override Int32 Slot => 22; }
 
-    public sealed class ClaudeSession24Folder : SessionSlotFolder { protected override Int32 Slot => 23; }
+    public sealed class RexTab24Folder : SessionSlotFolder { protected override Int32 Slot => 23; }
 
-    public sealed class ClaudeSession25Folder : SessionSlotFolder { protected override Int32 Slot => 24; }
+    public sealed class RexTab25Folder : SessionSlotFolder { protected override Int32 Slot => 24; }
 
-    public sealed class ClaudeSession26Folder : SessionSlotFolder { protected override Int32 Slot => 25; }
+    public sealed class RexTab26Folder : SessionSlotFolder { protected override Int32 Slot => 25; }
 
-    public sealed class ClaudeSession27Folder : SessionSlotFolder { protected override Int32 Slot => 26; }
+    public sealed class RexTab27Folder : SessionSlotFolder { protected override Int32 Slot => 26; }
 }

@@ -398,3 +398,5 @@ FodyWeavers.xsd
 *.sln.iml
 
 .DS_Store
+# Marketplace packages built by marketplace/build-package.sh
+dist/

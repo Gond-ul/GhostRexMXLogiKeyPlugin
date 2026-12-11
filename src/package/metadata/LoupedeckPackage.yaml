@@ -1,16 +1,19 @@
 type: plugin4
-name: ClaudeTermDeck
-displayName: GhostRex Plugin
+name: GhostRex
+displayName: GhostRex
 description: |
-  Shows every Rex tab and terminal Claude Code session on your keypad, colored by what it needs from
-  you (red permission, purple your turn, orange working). Open one to dictate, press Enter/Esc and the
-  arrows, open /model and change effort; plus keys for a new Rex tab, window or session. Session state
-  comes from hooks in ~/.claude/termdeck.
-pluginFileName: ClaudeTermDeckPlugin.dll
-version: 1.0
-author: gondul
+  Every Rex terminal tab on your MX Creative Keypad, with Claude Code sessions colored by what they need
+  from you: red for a permission prompt, purple for your turn, orange while working. Open a tab to hold
+  to dictate, press Enter, Esc and the arrows, open the model picker and change effort, or open a new Rex
+  tab, window or session. Needs macOS and the Rex terminal app; Claude Code session states need the small
+  hook from the project page.
+pluginFileName: GhostRexPlugin.dll
+version: 1.0.0
+author: Gondul
 copyright: Copyright © 2026 Gondul. MIT License.
 pluginFolderMac: bin
+homePageUrl: https://github.com/Gond-ul/GhostRexMXLogiKeyPlugin
+supportPageUrl: https://github.com/Gond-ul/GhostRexMXLogiKeyPlugin/issues
 # Keys draw their own name into their artwork; metadata/DefaultIconTemplate.ict gives the whole key to
 # the image and hides the host's text item, so the name is not written a second time. These colours must
 # match the .ict (the .ict wins): black behind keys; 0x01000000 (alpha 1, so it counts as a valid colour but
@@ -22,7 +25,6 @@ textColor: 4278190080
 
 supportedDevices:
     - MxCreativeKeypad
-    - LoupedeckCtFamily
 pluginCapabilities:
     - HasNoApplication
 minimumLoupedeckVersion: 6.4

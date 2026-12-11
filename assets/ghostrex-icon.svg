@@ -1,12 +1,6 @@
 <svg xmlns='http://www.w3.org/2000/svg' width='256' height='256' viewBox='0 0 256 256'>
 <!-- GhostRex: a neon ghost with a Rex spine and a terminal-prompt face. Original artwork, paths only. -->
 <defs>
-  <radialGradient id='bg' cx='50%' cy='44%' r='75%'>
-    <stop offset='0' stop-color='#1B1526'/><stop offset='0.55' stop-color='#0B0A10'/><stop offset='1' stop-color='#030304'/>
-  </radialGradient>
-  <radialGradient id='bloom' cx='50%' cy='100%' r='70%'>
-    <stop offset='0' stop-color='#9650E6' stop-opacity='0.35'/><stop offset='1' stop-color='#9650E6' stop-opacity='0'/>
-  </radialGradient>
   <linearGradient id='neon' x1='0.15' y1='0' x2='0.85' y2='1'>
     <stop offset='0' stop-color='#F58C19'/><stop offset='0.5' stop-color='#E8455A'/><stop offset='1' stop-color='#9650E6'/>
   </linearGradient>
@@ -17,18 +11,17 @@
   <filter id='soft' x='-40%' y='-40%' width='180%' height='180%'><feGaussianBlur stdDeviation='3'/></filter>
   <filter id='face' x='-40%' y='-40%' width='180%' height='180%'><feGaussianBlur stdDeviation='4'/></filter>
 </defs>
-<rect width='256' height='256' fill='#000000'/>
-<rect width='256' height='256' fill='url(#bg)'/>
-<rect width='256' height='256' fill='url(#bloom)'/>
-<g fill='none' stroke='url(#neon)' stroke-linejoin='round'>
-  <path d='M121.9 52.3 L137.6 18.5 L145.9 54.8 Z M153.4 57.9 L182.8 39.9 L172.4 72.7 Z M177.2 79.3 L206.4 79.9 L185.1 99.9 Z' stroke-width='14' filter='url(#wide)' opacity='0.8'/>
-  <path d='M66 186 V110 A62 62 0 0 1 190 110 V186 A20.67 20.67 0 0 1 148.67 186 A20.67 20.67 0 0 1 107.33 186 A20.67 20.67 0 0 1 66.00 186 Z' stroke-width='14' filter='url(#wide)' opacity='0.85'/>
-</g>
-<path d='M121.9 52.3 L137.6 18.5 L145.9 54.8 Z M153.4 57.9 L182.8 39.9 L172.4 72.7 Z M177.2 79.3 L206.4 79.9 L185.1 99.9 Z' fill='url(#fill)' stroke='url(#neon)' stroke-width='5' stroke-linejoin='round'/>
-<path d='M66 186 V110 A62 62 0 0 1 190 110 V186 A20.67 20.67 0 0 1 148.67 186 A20.67 20.67 0 0 1 107.33 186 A20.67 20.67 0 0 1 66.00 186 Z' fill='url(#fill)' stroke='url(#neon)' stroke-width='9' stroke-linejoin='round' filter='url(#soft)' opacity='0.9'/>
-<path d='M66 186 V110 A62 62 0 0 1 190 110 V186 A20.67 20.67 0 0 1 148.67 186 A20.67 20.67 0 0 1 107.33 186 A20.67 20.67 0 0 1 66.00 186 Z' fill='url(#fill)' stroke='url(#neon)' stroke-width='5' stroke-linejoin='round'/>
-<g fill='none' stroke-linecap='round' stroke-linejoin='round'>
-  <path d='M90 100 L112 118 L90 136 M122 138 H150' stroke='#FFD9C2' stroke-width='14' filter='url(#face)' opacity='0.55'/>
-  <path d='M90 100 L112 118 L90 136 M122 138 H150' stroke='#F6F3FA' stroke-width='10'/>
+<g transform='translate(128 128) scale(0.72) translate(-136.2 -112.75)'>
+  <g fill='none' stroke='url(#neon)' stroke-linejoin='round'>
+    <path d='M121.9 52.3 L137.6 18.5 L145.9 54.8 Z M153.4 57.9 L182.8 39.9 L172.4 72.7 Z M177.2 79.3 L206.4 79.9 L185.1 99.9 Z' stroke-width='14' filter='url(#wide)' opacity='0.8'/>
+    <path d='M66 186 V110 A62 62 0 0 1 190 110 V186 A20.67 20.67 0 0 1 148.67 186 A20.67 20.67 0 0 1 107.33 186 A20.67 20.67 0 0 1 66.00 186 Z' stroke-width='14' filter='url(#wide)' opacity='0.85'/>
+  </g>
+  <path d='M121.9 52.3 L137.6 18.5 L145.9 54.8 Z M153.4 57.9 L182.8 39.9 L172.4 72.7 Z M177.2 79.3 L206.4 79.9 L185.1 99.9 Z' fill='url(#fill)' stroke='url(#neon)' stroke-width='5' stroke-linejoin='round'/>
+  <path d='M66 186 V110 A62 62 0 0 1 190 110 V186 A20.67 20.67 0 0 1 148.67 186 A20.67 20.67 0 0 1 107.33 186 A20.67 20.67 0 0 1 66.00 186 Z' fill='url(#fill)' stroke='url(#neon)' stroke-width='9' stroke-linejoin='round' filter='url(#soft)' opacity='0.9'/>
+  <path d='M66 186 V110 A62 62 0 0 1 190 110 V186 A20.67 20.67 0 0 1 148.67 186 A20.67 20.67 0 0 1 107.33 186 A20.67 20.67 0 0 1 66.00 186 Z' fill='url(#fill)' stroke='url(#neon)' stroke-width='5' stroke-linejoin='round'/>
+  <g fill='none' stroke-linecap='round' stroke-linejoin='round'>
+    <path d='M90 100 L112 118 L90 136 M122 138 H150' stroke='#FFD9C2' stroke-width='14' filter='url(#face)' opacity='0.55'/>
+    <path d='M90 100 L112 118 L90 136 M122 138 H150' stroke='#F6F3FA' stroke-width='10'/>
+  </g>
 </g>
 </svg>

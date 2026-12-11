@@ -1,16 +1,16 @@
-namespace Loupedeck.ClaudeTermDeckPlugin
+namespace Loupedeck.GhostRexPlugin
 {
     using System;
 
     // GhostRex: shows every Rex tab and terminal Claude Code session (Rex, Ghostty, ...) on the keypad and
     // lets you drive them. Claude session state comes from ~/.claude/termdeck/sessions, written by hook.sh.
-    public class ClaudeTermDeckPlugin : Plugin
+    public class GhostRexPlugin : Plugin
     {
         public override Boolean UsesApplicationApiOnly => true;
 
         public override Boolean HasNoApplication => true;
 
-        public ClaudeTermDeckPlugin()
+        public GhostRexPlugin()
         {
             PluginLog.Init(this.Log);
             PluginResources.Init(this.Assembly);

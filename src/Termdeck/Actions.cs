@@ -1,4 +1,4 @@
-namespace Loupedeck.ClaudeTermDeckPlugin
+namespace Loupedeck.GhostRexPlugin
 {
     using System;
     using System.Collections.Concurrent;
