@@ -9,7 +9,7 @@ description: |
 pluginFileName: ClaudeTermDeckPlugin.dll
 version: 1.0
 author: gondul
-copyright: Copyright © 2026 gondul. All rights reserved.
+copyright: Copyright © 2026 Gondul. MIT License.
 pluginFolderMac: bin
 # Keys draw their own name into their artwork; metadata/DefaultIconTemplate.ict gives the whole key to
 # the image and hides the host's text item, so the name is not written a second time. These colours must

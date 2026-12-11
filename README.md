@@ -83,3 +83,7 @@ and reloads the plugin. Log: `~/Library/Application Support/Logi/LogiPluginServi
    added is `~/.claude/settings.json.bak-termdeck-*`; it predates any later settings changes).
 2. `dotnet clean` in `src/` (removes the `.link`), or delete the `.link` file, then restart Logi Plugin Service.
 3. `rm -rf ~/.claude/termdeck` and, if unused elsewhere, `~/.dotnet` and `~/.dotnet/tools/logiplugintool`.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
