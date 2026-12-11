@@ -14,7 +14,7 @@ namespace Loupedeck.ClaudeTermDeckPlugin
         protected override void RunCommand(String actionParameter)
         {
             PluginLog.Info($"new Rex {this._what}");
-            Helper.RunAction(() => SessionStore.Instance.Poke(), "new", this._what);
+            Actions.Run(() => SessionStore.Instance.Poke(layout: true), "new", this._what);
         }
 
         protected override BitmapImage GetCommandImage(String actionParameter, PluginImageSize imageSize) =>

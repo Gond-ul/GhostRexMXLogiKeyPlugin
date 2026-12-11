@@ -2,9 +2,8 @@ namespace Loupedeck.ClaudeTermDeckPlugin
 {
     using System;
 
-    // Claude Terminals: shows terminal Claude Code sessions (Rex, Ghostty, ...) on the keypad and lets
-    // you answer and drive them. State comes from ~/.claude/termdeck (hook.sh writes it, termdeck.py
-    // reads it and performs the actions).
+    // GhostRex: shows every Rex tab and terminal Claude Code session (Rex, Ghostty, ...) on the keypad and
+    // lets you drive them. Claude session state comes from ~/.claude/termdeck/sessions, written by hook.sh.
     public class ClaudeTermDeckPlugin : Plugin
     {
         public override Boolean UsesApplicationApiOnly => true;
@@ -19,19 +18,19 @@ namespace Loupedeck.ClaudeTermDeckPlugin
 
         public override void Load()
         {
-            if (!Helper.IsInstalled)
+            if (!System.IO.File.Exists(System.IO.Path.Combine(Shell.BaseDir, "hook.sh")))
             {
-                PluginLog.Error($"termdeck.py not found in {Helper.BaseDir}");
-                this.OnPluginStatusChanged(Loupedeck.PluginStatus.Error, "The termdeck helper is missing from ~/.claude/termdeck.");
-                return;
+                // Rex tabs still show; Claude sessions only get live states once the hook is installed.
+                PluginLog.Warning($"hook.sh not found in {Shell.BaseDir}");
+                this.OnPluginStatusChanged(Loupedeck.PluginStatus.Warning, "Install the Claude Code hook (termdeck/install.sh) to see Claude session states.");
             }
             Icons.Init(this.GetPluginDataDirectory());
-            var flag = System.IO.Path.Combine(Helper.BaseDir, "render-previews");
+            var flag = System.IO.Path.Combine(Shell.BaseDir, "render-previews");
             if (System.IO.File.Exists(flag))
             {
                 try
                 {
-                    Tiles.RenderPreviews(System.IO.Path.Combine(Helper.BaseDir, "previews"));
+                    Tiles.RenderPreviews(System.IO.Path.Combine(Shell.BaseDir, "previews"));
                     PluginLog.Info("tile previews written");
                 }
                 catch (Exception ex)
@@ -40,13 +39,13 @@ namespace Loupedeck.ClaudeTermDeckPlugin
                 }
             }
             SessionStore.Instance.Start();
-            PluginLog.Info("Claude Terminals started");
+            PluginLog.Info("GhostRex started");
         }
 
         public override void Unload()
         {
             SessionStore.Instance.Dispose();
-            PluginLog.Info("Claude Terminals stopped");
+            PluginLog.Info("GhostRex stopped");
         }
     }
 }

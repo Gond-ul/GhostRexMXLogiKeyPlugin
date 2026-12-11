@@ -48,7 +48,7 @@ or purple (you said No / pressed Esc) right away instead of waiting for the tool
 
 Three more keys live in the plugin's **Rex** group: **New Rex tab**, **New Rex window** and **New Rex
 session**. They act on the Rex app you are looking at (`client.tab.new`, `client.window.new`,
-`session.new`) and bring Rex to the front; from the shell: `termdeck.py new tab|window|session`.
+`session.new`) and bring Rex to the front.
 
 ## Pieces
 
@@ -56,14 +56,26 @@ session**. They act on the Rex app you are looking at (`client.tab.new`, `client
   `~/.claude/settings.json` for SessionStart, UserPromptSubmit, Pre/PostToolUse, PostToolUseFailure,
   PermissionRequest, Notification, Stop, StopFailure, SessionEnd; see `termdeck/settings-hooks.json`).
   Writes `~/.claude/termdeck/sessions/<id>.json`, prints nothing and never waits.
-- `termdeck/termdeck.py` → `~/.claude/termdeck/termdeck.py`: helper with all the logic (`list`, `send`,
-  `key`, `model`, `talk`, `focus`, `new`, `approve`/`always`/`deny`). Try `termdeck.py list` or
-  `termdeck.py --help`.
 - `termdeck/config.json` → `~/.claude/termdeck/config.json`: `tab_keys` (see Layout).
-- `src/`: the C# plugin (UI only): polls `termdeck.py list --json`, draws keys, calls the helper.
+- `src/`: the C# plugin, which does everything else in-process (no Python): reads the session files,
+  asks Rex for its tabs, draws the keys and sends the keystrokes.
+  - `Termdeck/Entries.cs`: the list of tabs in sidebar order (Rex layout and pane details, cached and
+    queried in parallel), and the last-tab-key promotion.
+  - `Termdeck/HookSessions.cs`: the hook's session files, and the stale-state check (Esc / "No" in the
+    terminal send no hook event; the transcript shows what happened).
+  - `Termdeck/Actions.cs`: keys, model picker, focus, new tab/window/session, hold to talk.
+  - `Termdeck/Spawn.cs`: starts `rex` with `posix_spawn` (2–3 ms per program inside the Logi service,
+    against 30–40 ms for .NET's `Process.Start`).
+  - `Termdeck/SessionStore.cs`: rebuilds the list the moment the hook writes a session file (a file
+    watcher), and every 3 s for Rex tab changes.
+  - What the keys show right now is written to `~/.claude/termdeck/entries.json`, for debugging.
 
-The repo copies under `termdeck/` are the source: edit them, then run `termdeck/install.sh` to copy
-them into `~/.claude/termdeck` (it keeps your `config.json` and never edits `settings.json`).
+`termdeck/install.sh` copies the hook and the config into `~/.claude/termdeck` (it keeps your
+`config.json` and never edits `settings.json`).
+
+Measured on one Mac with 10 Rex tabs: a key's colour follows Claude's state about 45 ms after the hook
+writes it; a key press costs about 65 ms, almost all of it `rex send-key` itself; a full refresh of
+every tab's details takes about 250 ms in the background, a hook-only refresh 2–10 ms.
 
 Typing goes through `rex send` / `rex send-key` for Rex panes, and through Ghostty's AppleScript
 (`input text`, `send key`, matched by tty) for Ghostty. The first Ghostty action asks macOS for

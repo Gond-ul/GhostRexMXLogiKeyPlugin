@@ -3,15 +3,14 @@ namespace Loupedeck.ClaudeTermDeckPlugin
     using System;
     using System.Collections.Concurrent;
     using System.Collections.Generic;
-    using System.Diagnostics;
     using System.Linq;
 
     // One key per terminal Claude Code session. The key shows the session's state; pressing it opens the
     // session's page (Back is added top-left by the device):
     //
-    //   [Back]    [Hold to talk] [Enter / Approve]
+    //   [Back]    [Hold to talk] [Enter]
     //   [/model]  [Effort −]     [Effort +]
-    //   [↑]       [↓]            [Esc / Deny]
+    //   [↑]       [↓]            [Esc]
     public abstract class SessionSlotFolder : PluginDynamicFolder
     {
         private static readonly String[] KeyNames = { "talk", "enter", "model", "effort-down", "effort-up", "up", "down", "esc" };
@@ -24,7 +23,7 @@ namespace Loupedeck.ClaudeTermDeckPlugin
 
         private String _sessionId;      // the session this page acts on while it is open
         private Boolean _open;
-        private Process _talk;
+        private Talk _talk;
         private Int32 _pulse;                 // animates the rings on the talk key while held
         private System.Threading.Timer _pulseTimer;
         private String _lastTileSignature;
@@ -82,7 +81,7 @@ namespace Loupedeck.ClaudeTermDeckPlugin
             PluginLog.Info($"slot {this.Slot + 1} opened for {this._sessionId ?? "(no session)"}");
             if (this._sessionId != null)
             {
-                Helper.RunAction(null, "focus", this._sessionId);    // bring its terminal tab to the front
+                Actions.Run(null, "focus", this._sessionId);    // bring its terminal tab to the front
             }
             return true;
         }
@@ -200,7 +199,7 @@ namespace Loupedeck.ClaudeTermDeckPlugin
                 };
                 if (k != null)
                 {
-                    Helper.RunAction(Refresh, "key", id, k);
+                    Actions.Run(Refresh, "key", id, k);
                 }
                 return;
             }
@@ -210,23 +209,23 @@ namespace Loupedeck.ClaudeTermDeckPlugin
                 case "talk":
                     break;      // handled on press and release
                 case "enter":       // plain keystrokes, permission prompt or not: pick with ↑/↓, confirm with Enter
-                    Helper.RunAction(Refresh, "key", id, "enter");
+                    Actions.Run(Refresh, "key", id, "enter");
                     break;
                 case "esc":
-                    Helper.RunAction(Refresh, "key", id, "escape");
+                    Actions.Run(Refresh, "key", id, "escape");
                     break;
                 case "model":
-                    Helper.RunAction(Refresh, "model", id);     // Option+P: never types into the prompt
+                    Actions.Run(Refresh, "model", id);     // Option+P: never types into the prompt
                     break;
                 case "effort-down":
                 case "effort-up":
                     this.StepEffort(s, actionParameter == "effort-up" ? +1 : -1);
                     break;
                 case "up":
-                    Helper.RunAction(null, "key", id, "up");
+                    Actions.Run(null, "key", id, "up");
                     break;
                 case "down":
-                    Helper.RunAction(null, "key", id, "down");
+                    Actions.Run(null, "key", id, "down");
                     break;
             }
         }
@@ -240,14 +239,10 @@ namespace Loupedeck.ClaudeTermDeckPlugin
             {
                 return;
             }
-            var p = Helper.StartTalk(s.Id);
-            if (p == null)
-            {
-                return;
-            }
+            var p = Talk.Start(s.Id);
             this._talk = p;
             // If the helper refuses (e.g. a permission prompt is open) or dies, stop showing REC.
-            p.Exited += (_, _) =>
+            p.Exited += () =>
             {
                 if (ReferenceEquals(this._talk, p))
                 {
@@ -288,7 +283,7 @@ namespace Loupedeck.ClaudeTermDeckPlugin
             this._talk = null;
             this._pulseTimer?.Dispose();
             this._pulseTimer = null;
-            Helper.StopTalk(p);
+            p.Stop();
             if (this._open)
             {
                 this.CommandImageChanged("talk");
@@ -309,7 +304,7 @@ namespace Loupedeck.ClaudeTermDeckPlugin
         private void StepEffort(SessionInfo s, Int32 step)
         {
             // Shift+Up / Shift+Down change this session's effort in Claude Code without opening a picker.
-            Helper.RunAction(null, "key", s.Id, step > 0 ? "shift+up" : "shift+down");
+            Actions.Run(null, "key", s.Id, step > 0 ? "shift+up" : "shift+down");
             var i = Array.IndexOf(EffortLevels, EffortFor(s) ?? "");
             if (i >= 0)
             {
